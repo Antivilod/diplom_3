@@ -46,11 +46,11 @@ class ProfilePageLocators:
     PROFILE_LINK = (By.XPATH, "//a[text()='Профиль']")
     ORDER_HISTORY_LINK = (By.XPATH, "//a[text()='История заказов']")
     LOGOUT_BUTTON = (By.XPATH, "//button[text()='Выход']")
-    ORDER_IN_HISTORY = (By.XPATH, "//li[contains(@class, 'OrderHistory_listItem')]")
+    ORDER_IN_HISTORY = (By.CSS_SELECTOR, "a[href*='/account/order-history/'], li[class*='OrderHistory_listItem']")
 
 
 class OrderFeedPageLocators:
-    ORDER_CARD = (By.XPATH, "//li[contains(@class, 'OrderHistory_listItem')]")
+    ORDER_CARD = (By.CSS_SELECTOR, "a[href*='/feed/'], li[class*='OrderHistory_listItem']")
     ORDER_DETAILS_POPUP = (By.XPATH, "//section[contains(@class, 'Modal_modal')]//p[text()='Cостав']")
     COUNTER_TOTAL = (By.XPATH, "//p[text()='Выполнено за все время:']/following-sibling::p")
     COUNTER_TODAY = (By.XPATH, "//p[text()='Выполнено за сегодня:']/following-sibling::p")

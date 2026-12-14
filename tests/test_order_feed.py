@@ -2,8 +2,9 @@ import allure
 import time
 from pages.order_feed_page import OrderFeedPage
 from pages.constructor_page import ConstructorPage
-from data import URL_FEED, URL_MAIN
-from locators.locators import OrderFeedPageLocators
+from data import URL_FEED, URL_MAIN, URL_ORDER_HISTORY
+from locators.locators import OrderFeedPageLocators, ProfilePageLocators
+from pages.profile_page import ProfilePage
 
 
 @allure.epic("Stellar Burgers UI")
@@ -19,10 +20,16 @@ class TestOrderFeed:
 
     @allure.title("Заказы пользователя из раздела «История заказов» отображаются в ленте")
     def test_user_orders_in_feed(self, browser, logged_in_user):
+        browser.get(URL_MAIN)
+        constructor = ConstructorPage(browser)
+        constructor.drag_ingredient_to_constructor()
+        constructor.click_order_button()
+        order_id = constructor.wait_for_order_number()
+
+        browser.get(URL_ORDER_HISTORY)
+        ProfilePage(browser).wait_for_order(ProfilePageLocators.ORDER_IN_HISTORY, order_id)
         browser.get(URL_FEED)
-        feed_page = OrderFeedPage(browser)
-        # Проверяем, что в ленте есть хотя бы один заказ (не обязательно от этого пользователя)
-        assert feed_page.is_element_present(OrderFeedPageLocators.ORDER_CARD), "В ленте нет заказов"
+        OrderFeedPage(browser).wait_for_order(OrderFeedPageLocators.ORDER_CARD, order_id)
 
     @allure.title("При создании нового заказа счётчик «Выполнено за всё время» увеличивается")
     def test_total_counter_increases(self, browser, logged_in_user):

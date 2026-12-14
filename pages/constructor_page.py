@@ -1,3 +1,4 @@
+from pages.order_numbers import number
 import time
 from pages.base_page import BasePage
 from locators.locators import MainPageLocators
@@ -47,3 +48,11 @@ class ConstructorPage(BasePage):
 
     def get_order_number_from_modal(self):
         return self.get_text(MainPageLocators.ORDER_NUMBER_IN_MODAL)
+
+    def wait_for_order_number(self):
+        return self.wait.until(
+            lambda driver: next((value for element in driver.find_elements(
+                *MainPageLocators.ORDER_NUMBER_IN_MODAL
+            ) if element.is_displayed() and (value := number(element.text))), False),
+            message="После оформления не появился ненулевой номер заказа",
+        )

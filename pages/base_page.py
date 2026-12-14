@@ -2,9 +2,18 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, ElementClickInterceptedException, NoSuchElementException
 from locators.locators import ForgotPasswordPageLocators
+from pages.order_numbers import contains_order
 
 
 class BasePage:
+    def wait_for_order(self, locator, expected):
+        self.wait.until(
+            lambda driver: contains_order(
+                (card.text for card in driver.find_elements(*locator)), expected
+            ),
+            message=f"Заказ #{expected} не найден по {locator}",
+        )
+
     def __init__(self, driver):
         self.driver = driver
         self.wait = WebDriverWait(driver, 15)  # увеличил до 15 секунд

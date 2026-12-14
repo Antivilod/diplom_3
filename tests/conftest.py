@@ -1,7 +1,6 @@
 import pytest
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service as ChromeService
-from selenium.webdriver.firefox.service import Service as FirefoxService
+from selenium.webdriver.support.ui import WebDriverWait
 from helpers import create_user_via_api, delete_user_via_api
 
 
@@ -12,20 +11,15 @@ def pytest_addoption(parser):
 @pytest.fixture
 def browser(request):
     browser_name = request.config.getoption("--browser")
-    if browser_name == "chrome":
-        # Путь из which chromedriver
-        service = ChromeService(executable_path="/usr/local/bin/chromedriver")
-        driver = webdriver.Chrome(service=service)
-    elif browser_name == "firefox":
-        # Путь из which geckodriver
-        service = FirefoxService(executable_path="/snap/bin/geckodriver")
-        driver = webdriver.Firefox(service=service)
-    else:
+    drivers = {"chrome": webdriver.Chrome, "firefox": webdriver.Firefox}
+    if browser_name not in drivers:
         raise ValueError(f"Unsupported browser: {browser_name}")
-
-    driver.maximize_window()
-    yield driver
-    driver.quit()
+    driver = drivers[browser_name]()
+    try:
+        driver.maximize_window()
+        yield driver
+    finally:
+        driver.quit()
 
 
 @pytest.fixture
@@ -46,4 +40,8 @@ def logged_in_user(browser, user):
     browser.get(URL_LOGIN)
     login_page = LoginPage(browser)
     login_page.login(user["email"], user["password"])
+    WebDriverWait(browser, 15).until(
+        lambda driver: driver.current_url.rstrip("/") != URL_LOGIN.rstrip("/"),
+        "Не завершился вход",
+    )
     return user

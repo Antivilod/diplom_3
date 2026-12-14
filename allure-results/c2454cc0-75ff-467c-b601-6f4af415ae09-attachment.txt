@@ -1,0 +1,12 @@
+[1m[31mERROR   [0m selenium.webdriver.common.service:service.py:176 Error terminating service process.
+Traceback (most recent call last):
+  File "/home/vilod/my_venv/lib/python3.13/site-packages/selenium/webdriver/common/service.py", line 166, in _terminate_process
+    self.process.terminate()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/subprocess.py", line 2227, in terminate
+    self.send_signal(signal.SIGTERM)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2219, in send_signal
+    os.kill(self.pid, sig)
+    ~~~~~~~^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
